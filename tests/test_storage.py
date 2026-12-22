@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 
 from factories import host, scan, svc
 
@@ -93,7 +94,8 @@ def test_hostile_values_are_stored_literally(tmp_path):
         loaded = inventory.load_scan(scan_id)
     assert loaded.name == nasty
     assert loaded.hosts[0].services[0].banner == nasty
-    tables = {row[0] for row in sqlite3.connect(path).execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    with closing(sqlite3.connect(path)) as connection:
+        tables = {row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert {"scans", "hosts", "services"} <= tables
 
 

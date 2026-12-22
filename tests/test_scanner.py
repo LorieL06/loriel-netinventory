@@ -3,7 +3,7 @@ import ipaddress
 
 import servers as fake
 
-from netinv.scanner import ScanSettings, Scanner, reverse_lookup, scan_network
+from netinv.scanner import Scanner, ScanSettings, reverse_lookup, scan_network
 
 LOCAL = [ipaddress.ip_address("127.0.0.1")]
 
