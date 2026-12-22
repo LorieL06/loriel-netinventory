@@ -32,6 +32,8 @@ def _service_summary(service: ServiceRecord) -> str:
     details = []
     if service.http_title:
         details.append(f"title: {service.http_title}")
+    if service.https_redirect:
+        details.append("redirects to https")
     if service.tls_not_after:
         details.append(f"cert until {service.tls_not_after[:10]}")
     if service.auth_required is False:

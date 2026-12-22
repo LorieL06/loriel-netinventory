@@ -87,3 +87,18 @@ def test_csv_safe(value, expected):
 def test_unknown_format():
     with pytest.raises(ValueError):
         render(hostile_report(), "pdf")
+
+
+def test_redirect_and_cert_details_in_inventory():
+    result = scan(
+        hosts=[
+            host(
+                "10.0.0.2",
+                svc("10.0.0.2", 80, "http", http_status=301, https_redirect=True),
+                svc("10.0.0.2", 443, "https", tls_not_after="2027-03-01T00:00:00+00:00", http_title="Kamera"),
+            )
+        ]
+    )
+    text = render(Report(result, findings=[]), "md")
+    assert "redirects to https" in text
+    assert "title: Kamera; cert until 2027-03-01" in text

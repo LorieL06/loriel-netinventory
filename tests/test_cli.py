@@ -126,3 +126,11 @@ def test_version(capsys):
     with pytest.raises(SystemExit):
         main(["--version"])
     assert "netinv 0.1.0" in capsys.readouterr().out
+
+
+def test_module_entry_point():
+    import subprocess
+    import sys
+
+    completed = subprocess.run([sys.executable, "-m", "netinv", "--version"], capture_output=True, text=True)
+    assert completed.stdout.strip() == "netinv 0.1.0"

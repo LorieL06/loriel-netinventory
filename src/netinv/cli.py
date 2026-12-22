@@ -47,6 +47,10 @@ def _write(text: str, out: str | None) -> None:
         sys.stdout.write(text)
 
 
+def _short_time(value: str) -> str:
+    return value[:16].replace("T", " ")
+
+
 def _format_change(change: Change) -> str:
     where = change.ip if change.port is None else f"{change.ip}:{change.port}"
     return f"  {change.kind:<16} {where:<22} {change.detail}"
@@ -179,11 +183,12 @@ def cmd_hosts(args: argparse.Namespace) -> int:
     if not history:
         print("no hosts recorded yet")
         return 0
-    print(f"{'HOST':<18}{'NAME':<26}{'FIRST SEEN':<22}{'LAST SEEN':<22}{'SEEN':>5}  OPEN PORTS (latest)")
+    print(f"{'HOST':<18}{'NAME':<26}{'FIRST SEEN':<18}{'LAST SEEN':<18}{'SEEN':>5}  OPEN PORTS (latest)")
     for item in history:
         ports = ",".join(str(port) for port in item.open_ports) or "-"
         name = (item.hostname or "-")[:24]
-        print(f"{item.ip:<18}{name:<26}{item.first_seen:<22}{item.last_seen:<22}{item.times_seen:>5}  {ports}")
+        first, last = _short_time(item.first_seen), _short_time(item.last_seen)
+        print(f"{item.ip:<18}{name:<26}{first:<18}{last:<18}{item.times_seen:>5}  {ports}")
     return 0
 
 
@@ -194,9 +199,10 @@ def cmd_scans(args: argparse.Namespace) -> int:
     if not summaries:
         print("no scans recorded yet")
         return 0
-    print(f"{'ID':>4}  {'STARTED':<26}{'NAME':<20}{'HOSTS':>6}{'SERVICES':>10}")
+    print(f"{'ID':>4}  {'STARTED (UTC)':<18}{'NAME':<20}{'HOSTS':>6}{'SERVICES':>10}")
     for item in summaries:
-        print(f"{item.id:>4}  {item.started_at:<26}{item.name[:18]:<20}{item.host_count:>6}{item.service_count:>10}")
+        started = _short_time(item.started_at)
+        print(f"{item.id:>4}  {started:<18}{item.name[:18]:<20}{item.host_count:>6}{item.service_count:>10}")
     return 0
 
 
