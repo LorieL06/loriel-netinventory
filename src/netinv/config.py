@@ -31,7 +31,9 @@ class Config:
 
 
 def _section(data: dict[str, Any], key: str) -> dict[str, Any]:
-    value = data.get(key) or {}
+    value = data.get(key)
+    if value is None:
+        return {}
     if not isinstance(value, dict):
         raise ConfigError(f"'{key}' must be a mapping")
     return value
