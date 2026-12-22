@@ -109,7 +109,7 @@ netinv report -c examples/lab.yml
 
 ## Sample report
 
-From the second scan of the demo lab above (`netinv report --format md`):
+Output of the second demo lab scan, followed by part of `netinv report --format md`:
 
 ```text
 scan #2: 1 live host(s), 7 open service(s), 9 connection attempts in 0.0s
