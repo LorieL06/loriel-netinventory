@@ -1,0 +1,26 @@
+name: ofis-lan
+database: netinv.db
+
+allowlist:
+  - 192.168.1.0/24
+  - 192.168.2.10
+
+targets:
+  - 192.168.1.0/24
+
+ports:
+  profile: office
+  extra: [8081, 10443]
+  hints:
+    10443: https
+
+scan:
+  concurrency: 150
+  rate: 200
+  connect_timeout: 1.0
+  banner_timeout: 2.0
+  reverse_dns: true
+  max_hosts: 1024
+
+report:
+  cert_warning_days: 30
